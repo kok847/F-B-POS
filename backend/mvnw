@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+MAVEN_PROJECTBASEDIR="$(cd "$(dirname "$0")" && pwd -P)"
+MAVEN_WRAPPER_DIR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper"
+MAVEN_WRAPPER_JAR="$MAVEN_WRAPPER_DIR/maven-wrapper.jar"
+
+if [ ! -f "$MAVEN_WRAPPER_JAR" ]; then
+  echo "maven-wrapper.jar not found, attempting to download..."
+  mkdir -p "$MAVEN_WRAPPER_DIR"
+  if command -v curl >/dev/null 2>&1; then
+    curl -sSfLo "$MAVEN_WRAPPER_JAR" "https://repo1.maven.org/maven2/io/takari/maven-wrapper/0.5.6/maven-wrapper-0.5.6.jar" || true
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$MAVEN_WRAPPER_JAR" "https://repo1.maven.org/maven2/io/takari/maven-wrapper/0.5.6/maven-wrapper-0.5.6.jar" || true
+  fi
+fi
+
+java -jar "$MAVEN_WRAPPER_JAR" "$@"
